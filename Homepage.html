@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERO.PK | Premium Sneaker Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Design.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        #cart-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            padding: 12px 24px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+            display: none;
+            z-index: 1000;
+        }
+        /* Grid Fix */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+
+<body class="bg-[#0a0a0c] text-gray-200">
+
+<div id="cart-toast">Added to Cart</div>
+
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-[8%] py-6 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-white/5">
+    
+    <a href="Homepage.html" class="hover:opacity-80 transition-opacity">
+        <h1 class="text-xl font-black italic tracking-tighter text-red-600">
+            XERO<span class="text-white">.PK</span>
+        </h1>
+    </a>
+
+    <nav class="hidden md:flex gap-20">
+        <a href="Homepage.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Home</a>
+        <a href="shop.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Shop</a>
+        <a href="New drops.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">New Drops</a>
+        <a href="Contact.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+        <a href="cart.html" class="nav-link text-[11px] font-black uppercase tracking-widest text-white hover:text-red-500 transition">
+            Cart (<span id="header-qty">0</span>)
+        </a>
+    </div>
+</header>
+
+<div class="hero-wrapper pt-24">
+    <section class="hero-slider">
+       <div class="slide">
+    <img src="images/slider 1.jpg" alt="Nike M3 GTR">
+    <div class="overlay-content">
+        <h2 class="text-1xl font-black uppercase italic mb-1">Welcome to XERO.PK</h2>
+        <p class="tracking-[0.5em] font-bold">WE SELL LEGACY</p>
+        
+        <a href="shop.html" class="inline-block">
+            <button class="rock-btn mt-6 bg-red-600 px-8 py-3 font-black uppercase text-xs hover:bg-white hover:text-black transition-all duration-300">
+                Shop Now
+            </button>
+        </a>
+    </div>
+</div>
+
+        <div class="slide">
+            <img src="images/slider 2 .jpg" alt="Drift King">
+            <div class="overlay-content">
+                <h2 class="text-1xl font-black uppercase italic mb-1">Midnight Run</h2>
+                <p class="tracking-[0.5em] font-bold">2026 Drops</p>
+                 
+                <a href="shop.html" class="inline-block">
+                <button class="rock-btn mt-6 bg-red-600 px-8 py-3 font-black uppercase text-xs hover:bg-white hover:text-black transition-all duration-300">View Collection</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/slider 3 .jpg" alt="Suki">
+            <div class="overlay-content">
+                <h2 class="text-1xl font-black uppercase italic mb-1">Suki Edition</h2>
+                <p class="tracking-[0.5em] font-bold">Baddies Premium Drop</p>
+                <a href="shop.html" class="inline-block">
+                <button class="rock-btn mt-6 bg-red-600 px-8 py-3 font-black uppercase text-xs hover:bg-white hover:text-black transition-all duration-300">Explore Drop</button>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="max-w-7xl mx-auto px-8 py-20">
+    <div class="flex justify-between items-end mb-12">
+        <div>
+            <h3 class="text-4xl font-black uppercase tracking-tighter text-white">Featured Sneakers</h3>
+            <div class="h-1 w-16 bg-red-600 mt-2"></div>
+        </div>
+        <a href="shop.html" class="text-red-500 font-bold uppercase text-xs tracking-widest hover:text-white transition">View All</a>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/black DC Stag Casuals.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>DC Stag Casuals</h4>
+                <p class="desc">Minimal black design with deep white and grey accents </p>
+                <div class="price-row">
+                    <span>PKR 48,500</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="dc-stag-01" data-name="DC Stag Casuals" data-price="48500" data-img="c:\Users\HP\Desktop\DC Stag Casuals.jpg">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/Converse Chuck Taylor All Star High-Top .jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Converse Chuck Taylor High-Tops</h4>
+                <p class="desc">millennials movement and comfort.</p>
+                <div class="price-row">
+                    <span>PKR 36,460</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="conv-ch-02" data-name="Converse Chuck Taylor High-Tops" data-price="36460" data-img="c:\Users\HP\Desktop\Converse Chuck Taylor All Star High-Top .jfif">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/adidas sambas.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Adidas Sambas</h4>
+                <p class="desc">Retro-inspired chunky sole silhouette with grip traction.</p>
+                <div class="price-row">
+                    <span>PKR 34,880</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="adi-sam-03" data-name="Adidas Sambas" data-price="34880" data-img="c:\Users\HP\Desktop\39ea4631bb7fa46e99c1ad7a476b0fa2.jpg">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/Adidas court trainers.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Adidas Court</h4>
+                <p class="desc">Inspired trainers with grip traction.</p>
+                <div class="price-row">
+                    <span>PKR 33,990</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="adi-crt-04" data-name="Adidas Court" data-price="33990" data-img="c:\Users\HP\Desktop\Adidas court trainers.jfif">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+            <img src="images/DC Shoes STAG - Baskets basses - xwss white grey grey.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>DC Stag Streetz </h4>
+                <p class="desc">Retro sole silhouette with grip traction.</p>
+                <div class="price-row">
+                    <span>PKR 31,050</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="dc-str-05" data-name="DC Stag Streetz" data-price="31050" data-img="c:\Users\HP\Desktop\DC Shoes STAG - Baskets basses - xwss white grey grey.jfif">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/converse black edition.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Converse Chunky Taylor</h4>
+                <p class="desc">Retro-inspired chunky Black Edition</p>
+                <div class="price-row">
+                    <span>PKR 30,880</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="conv-chunky-06" data-name="Converse Chunky Taylor" data-price="30880" data-img="c:\Users\HP\Desktop\converse black edition.jpg">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/black white jordon 1.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Nike Air Force 1</h4>
+                <p class="desc">Air Force 1 Hi-Tops</p>
+                <div class="price-row">
+                    <span>PKR 28,670</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="nike-af1-07" data-name="Nike Air Force 1" data-price="28670" data-img="c:\Users\HP\Desktop\16088f8b8286e1ca27fd842223e0828e.jpg">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/Schuhe _ Vans DE.jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Vans</h4>
+                <p class="desc">prenium low-Tops</p>
+                <div class="price-row">
+                    <span>PKR 23,670</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="vans-08" data-name="Vans" data-price="23670" data-img="c:\Users\HP\Desktop\Schuhe _ Vans DE.jfif">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container">
+                <img src="images/travis .jpg" alt="Sneaker">
+            </div>
+            <div class="card-info">
+                <h4>Nike Air Force Travis edition</h4>
+                <p class="desc">Air Force 1 Hi-Tops</p>
+                <div class="price-row">
+                    <span>PKR 26,670</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="nike-trav-09" data-name="Nike Air Force Travis edition" data-price="26670" data-img="c:\Users\HP\Desktop\2c9fc2b653fcdedb77503d06275af430.jpg">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-[#08080a] py-20 border-t border-white/5 mt-20">
+    <div class="footer-grid max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+            <h1 class="text-xl font-black italic tracking-tighter text-red-600 mb-4 uppercase">
+                XERO<span class="text-white">.PK</span> 
+            </h1>
+            <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-wider">
+                Islamabad’s underground sneaker label inspired by early 2000s street culture. Engineered for the streets.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Shop</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="shop.html" class="hover:text-red-500 transition">All Sneakers</a></li>
+                <li><a href="New drops.html" class="hover:text-red-500 transition">New Arrivals</a></li>
+                <li><a href="shop.html" class="hover:text-red-500 transition">Best Sellers</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Support</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="#" class="hover:text-red-500 transition">Shipping</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Returns</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Size Guide</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Contact</h5>
+            <ul class="space-y-4 text-xs text-gray-400">
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                    <span>Khayaban-e-Suhrwardy, Opposite Convention Centre, Islamabad</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-red-600"></i>
+                    <a href="mailto:info@sktr-isb.com" class="hover:text-white transition">info@XEROPK.com</a>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-red-600"></i>
+                    <a href="tel:+923185379988" class="hover:text-white transition">+92 318 5379988</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-20 pt-10 border-t border-white/5 text-center">
+        <p class="text-[12px] text-gray-600 uppercase tracking-[0.3em]">
+            © 2026 XERO.PK . Engineered for the Underground.
+        </p>
+    </div>
+</footer>
+
+<script>
+    // CART ENGINE
+    let cart = JSON.parse(localStorage.getItem('sktr_cart')) || [];
+
+    function updateCartUI() {
+        // Calculate total quantity of items
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        
+        // Target the correct ID in the header
+        const countDisplay = document.getElementById('header-qty');
+        if(countDisplay) {
+            countDisplay.innerText = count;
+        }
+
+        // Save updated cart to localStorage
+        localStorage.setItem('sktr_cart', JSON.stringify(cart));
+        
+        // Alert other pages that the cart has changed
+        window.dispatchEvent(new Event('storage'));
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const product = {
+                id: button.dataset.id,
+                name: button.dataset.name,
+                price: parseInt(button.dataset.price),
+                img: button.dataset.img,
+                quantity: 1
+            };
+
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push(product);
+            }
+
+            // Show Feedback Toast
+            const toast = document.getElementById('cart-toast');
+            if(toast) {
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 2000);
+            }
+
+            updateCartUI();
+        });
+    });
+
+    // HEADER SCROLL LOGIC
+    let lastScroll = 0;
+    const header = document.getElementById("main-header");
+
+    window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll <= 0) {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(18, 18, 18, 0.8)";
+            return;
+        }
+        if (currentScroll > lastScroll) {
+            header.style.transform = "translateY(-100%)";
+        } else {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(10, 10, 10, 0.95)";
+        }
+        lastScroll = currentScroll;
+    });
+
+    // Initialize UI on page load
+    updateCartUI();
+</script>
+
+</body>
+</html>

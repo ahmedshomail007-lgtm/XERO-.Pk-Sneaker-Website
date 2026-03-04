@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manifest | SKTR.PK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Design.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --primary-red: #dc2626; }
+        body { font-family: 'Inter', sans-serif; }
+        .cart-wrapper { display: flex; min-height: 80vh; padding-top: 80px; background: #0a0a0c; }
+        .cart-items-section { flex: 2; padding: 60px 5%; border-right: 1px solid rgba(255, 255, 255, 0.05); }
+        .cart-summary-section { flex: 1; padding: 60px 5%; background: #0d0d0f; position: sticky; top: 80px; height: calc(100vh - 80px); }
+        .cart-item-card { display: flex; align-items: center; gap: 24px; padding: 30px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.03); }
+        .product-img-box { width: 120px; height: 120px; background: #161618; overflow: hidden; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .quantity-control { display: flex; align-items: center; border: 1px solid #222; background: #000; }
+        .qty-btn { padding: 5px 12px; font-weight: 900; color: #555; transition: 0.3s; }
+        .qty-btn:hover { color: var(--primary-red); background: rgba(255,255,255,0.05); }
+        .checkout-btn { clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%); }
+        .footer-grid { display: grid; grid-template-cols: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding: 0 5%; }
+
+        @media (max-width: 1024px) { 
+            .cart-wrapper { flex-direction: column; } 
+            .cart-summary-section { height: auto; position: relative; top: 0; border-bottom: 1px solid rgba(255,255,255,0.05); } 
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a0c] text-gray-200">
+
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 flex  py-6 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-white/5">
+    
+    <a href="Homepage.html" class="hover:opacity-80 transition-opacity">
+        <h1 class="text-xl font-black italic tracking-tighter text-red-600">
+            XERO <span class="text-white">.PK</span>
+        </h1>
+    </a>
+
+    <nav class="hidden md:flex gap-20">
+        <a href="Homepage.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Home</a>
+        <a href="shop.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Shop</a>
+        <a href="New drops.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">New Drops</a>
+        <a href="Contact.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+        <a href="cart.html" class="nav-link text-[11px] font-black uppercase tracking-widest text-white-500 transition">
+            Cart (<span id="header-qty">0</span>)
+        </a>
+    </div>
+</header>
+
+<div class="cart-wrapper">
+    <section class="cart-items-section">
+        <div class="mb-12">
+            <h1 class="text-6xl font-black uppercase tracking-tighter italic leading-none">Reserved <span class="text-red-600">Drip</span></h1>
+            <p class="text-gray-600 uppercase tracking-[0.4em] text-[10px] mt-4 font-bold">Review your selected equipment</p>
+        </div>
+        <div id="cart-items-list">
+            </div>
+    </section>
+
+    <section class="cart-summary-section">
+        <div class="bg-[#111113] p-8 border border-white/5">
+            <h2 class="text-xs font-black uppercase tracking-[0.3em] text-red-600 mb-8 border-b border-red-600/20 pb-4">Order Summary</h2>
+            <div class="space-y-4 mb-10 text-[11px] font-bold uppercase tracking-widest">
+                <div class="flex justify-between text-gray-500">
+                    <span>Subtotal</span>
+                    <span class="text-white" id="subtotal-val">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-gray-500">
+                    <span>Shipping</span>
+                    <span class="text-white"></span>
+                </div>
+                <div class="flex justify-between border-t border-white/5 pt-4">
+                    <span class="text-red-600 italic">Total Amount</span>
+                    <span class="text-2xl font-black text-white" id="total-val">Rs. 0</span>
+                </div>
+            </div>
+            <button class="w-full bg-red-600 hover:bg-white hover:text-black text-white py-5 px-8 text-[11px] font-black uppercase tracking-[0.5em] transition-all duration-500 checkout-btn">
+                Authorize Checkout
+            </button>
+        </div>
+    </section>
+</div>
+
+<footer class="bg-[#08080a] py-20 border-t border-white/5 mt-20">
+    <div class="footer-grid max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+<h1 class="text-xl font-black italic tracking-tighter text-red-600">
+        SKTR<span class="text-white">.PK</span>            
+        <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-wider">
+                Islamabad’s underground sneaker label inspired by early 2000s street culture. Engineered for the streets.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Shop</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="shop.html" class="hover:text-red-500 transition">All Sneakers</a></li>
+                <li><a href="New drops.html" class="hover:text-red-500 transition">New Arrivals</a></li>
+                <li><a href="shop.html" class="hover:text-red-500 transition">Best Sellers</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Support</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="#" class="hover:text-red-500 transition">Shipping</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Returns</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Size Guide</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Contact</h5>
+            <ul class="space-y-4 text-xs text-gray-400">
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                    <span>Khayaban-e-Suhrwardy, Opposite Convention Centre, Islamabad</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-red-600"></i>
+                    <a href="mailto:info@sktr-isb.com" class="hover:text-white transition">info@SKTRPK.com</a>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-red-600"></i>
+                    <a href="tel:+923185379988" class="hover:text-white transition">+92 318 5379988</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-20 pt-10 border-t border-white/5 text-center">
+        <p class="text-[12px] text-gray-600 uppercase tracking-[0.3em]">
+            © 2026 SKTR.PK . Engineered for the Underground.
+        </p>
+    </div>
+</footer>
+
+<script>
+    /**
+     * SKTR-ISB CART ENGINE V2.0
+     * Logic: Load -> Render -> Listen for Changes -> Persist
+     */
+    
+    // 1. Load data safely
+    let cart = [];
+    try {
+        const savedCart = localStorage.getItem('sktr_cart');
+        cart = savedCart ? JSON.parse(savedCart) : [];
+        if (!Array.isArray(cart)) cart = [];
+    } catch (e) {
+        console.error("Cart data corrupted, resetting...");
+        cart = [];
+    }
+
+    /**
+     * Renders the HTML based on the current 'cart' array
+     */
+    function renderCart() {
+        const listContainer = document.getElementById('cart-items-list');
+        const headerQty = document.getElementById('header-qty');
+        const subtotalEl = document.getElementById('subtotal-val');
+        const totalEl = document.getElementById('total-val');
+        
+        if (!listContainer) return;
+
+        // Save to localStorage immediately whenever we render
+        localStorage.setItem('sktr_cart', JSON.stringify(cart));
+
+        // EMPTY STATE
+        if (cart.length === 0) {
+            listContainer.innerHTML = `
+                <div class="py-20 text-center border-2 border-dashed border-white/5 opacity-50">
+                    <p class="text-gray-400 uppercase tracking-[0.4em] text-[10px] mb-8">Your cart is empty</p>
+                    <a href="shop.html" 
+   class="inline-block bg-white text-black px-12 py-3 font-black text-[11px] uppercase tracking-[0.3em] hover:bg-red-600 hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(220,38,38,0.3)] hover:shadow-none"
+   style="clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);">
+    Back to Shop
+</a>
+                </div>`;
+            if(headerQty) headerQty.innerText = "0";
+            if(subtotalEl) subtotalEl.innerText = "Rs. 0";
+            if(totalEl) totalEl.innerText = "Rs. 0";
+            return;
+        }
+
+        // POPULATED STATE
+        let html = '';
+        let subtotal = 0;
+        let totalQtyCount = 0;
+
+        cart.forEach((item, index) => {
+            const itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+            totalQtyCount += item.quantity;
+
+            html += `
+            <div class="cart-item-card flex gap-8 items-center border-b border-white/5 py-8 group">
+                <div class="product-img-box w-28 h-28 bg-[#111] flex-shrink-0 relative">
+                    <img src="${item.img}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" 
+                         onerror="this.src='https://via.placeholder.com/150?text=SKTR+UNIT'">
+                </div>
+                
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-black uppercase italic tracking-tighter text-white group-hover:text-red-600 transition-colors">${item.name}</h3>
+                            <p class="text-[9px] text-gray-500 uppercase tracking-widest mt-1">Authentic Grade / SKU-${item.id}</p>
+                        </div>
+                        <span class="font-black text-white text-md">Rs. ${itemTotal.toLocaleString()}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <div class="quantity-control flex items-center border border-white/10">
+                            <button onclick="updateQty(${index}, -1)" class="qty-btn px-4 py-1 text-xs hover:bg-red-600 hover:text-white">-</button>
+                            <span class="px-5 text-[10px] font-black border-x border-white/10 bg-black">${item.quantity}</span>
+                            <button onclick="updateQty(${index}, 1)" class="qty-btn px-4 py-1 text-xs hover:bg-red-600 hover:text-white">+</button>
+                        </div>
+                        
+                        <button onclick="removeItem(${index})" class="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em] hover:text-red-600 transition-all">
+                            [ REMOVE UNIT ]
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        });
+
+        listContainer.innerHTML = html;
+        if(headerQty) headerQty.innerText = totalQtyCount;
+        if(subtotalEl) subtotalEl.innerText = `Rs. ${subtotal.toLocaleString()}`;
+        if(totalEl) totalEl.innerText = `Rs. ${subtotal.toLocaleString()}`;
+    }
+
+    /**
+     * Updates quantity and forces a re-render
+     */
+    window.updateQty = function(index, change) {
+        cart[index].quantity += change;
+        if (cart[index].quantity < 1) cart[index].quantity = 1;
+        renderCart();
+    };
+
+    /**
+     * Removes item from array, updates storage, and re-renders
+     */
+    window.removeItem = function(index) {
+        // High-performance removal
+        cart.splice(index, 1);
+        
+        // Update LocalStorage immediately
+        localStorage.setItem('sktr_cart', JSON.stringify(cart));
+        
+        // Re-draw the screen
+        renderCart();
+    };
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', renderCart);
+
+    // Header Animation
+    let lastScroll = 0;
+    window.addEventListener("scroll", () => {
+        const header = document.getElementById("main-header");
+        const currentScroll = window.pageYOffset;
+        if (!header) return;
+        
+        if (currentScroll <= 0) {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(0,0,0,0.8)";
+        } else if (currentScroll > lastScroll) {
+            header.style.transform = "translateY(-100%)";
+        } else {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(10,10,12,0.95)";
+        }
+        lastScroll = currentScroll;
+    });
+</script>
+</body>
+</html>

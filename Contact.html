@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SKTR-ISB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Design.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .contact-split {
+            display: flex;
+            min-height: 90vh;
+            padding-top: 80px;
+        }
+
+        .graffiti-panel {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1596207891393-579c235626eb?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-right: 2px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Styles for your new image */
+        .graffiti-image {
+            width: 80%;
+            height: auto;
+            position: relative;
+            z-index: 10;
+            /* This helps the image blend into the wall texture */
+            mix-blend-mode: lighten; 
+            transition: transform 0.5s ease;
+        }
+
+        .graffiti-panel:hover .graffiti-image {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .graffiti-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(185,28,28,0.4) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .form-panel {
+            flex: 1;
+            background: #0a0a0c;
+            padding: 80px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-input, .contact-textarea {
+            width: 100%;
+            background: #161618;
+            border: 1px solid #222;
+            color: white;
+            padding: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-input:focus, .contact-textarea:focus {
+            border-color: #dc2626;
+            background: #111;
+            outline: none;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.1);
+        }
+
+        .contact-textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .clip-path-contact {
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+        }
+
+        @media (max-width: 768px) {
+            .contact-split { flex-direction: column; }
+            .graffiti-panel { height: 400px; }
+            .form-panel { padding: 40px 6%; }
+        }
+    </style>
+</head>
+<body class="bg-[#0d0d0f] text-gray-200">
+
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 flex  py-6 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-white/5">
+    
+    <a href="Homepage.html" class="hover:opacity-80 transition-opacity">
+        <h1 class="text-xl font-black italic tracking-tighter text-red-600">
+            XERO <span class="text-white">.PK</span>
+        </h1>
+    </a>
+
+    <nav class="hidden md:flex gap-20">
+        <a href="Homepage.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Home</a>
+        <a href="shop.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Shop</a>
+        <a href="New drops.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">New Drops</a>
+        <a href="Contact.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+        <a href="cart.html" class="nav-link text-[11px] font-black uppercase tracking-widest text-white-500 transition">
+            Cart (<span id="header-qty">0</span>)
+        </a>
+    </div>
+</header>
+
+<main>
+    <div class="contact-split">
+        <div class="graffiti-panel">
+            <div class="graffiti-glow"></div>
+            <img src="images/contact.jpg" alt="SKTR Visual" class="graffiti-image">
+        </div>
+
+        <div class="form-panel">
+            <div class="mb-10 border-l-4 border-red-600 pl-6">
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white italic leading-none">Drop Us A Line</h2>
+                <p class="text-gray-500 uppercase tracking-[0.3em] text-[10px] mt-3 font-bold">Inquiries, collabs, feedback</p>
+            </div>
+
+            <form class="mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-2">Your Name</label>
+                        <input type="text" class="contact-input" placeholder="Enter your name " required>
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-2">Email Address</label>
+                        <input type="email" class="contact-input" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-2">Message / Request</label>
+                    <textarea class="contact-textarea" placeholder="Collab ?..." required></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-red-600 hover:bg-white hover:text-black text-white py-4 px-8 text-xs font-black uppercase tracking-[0.4em] transition-all duration-300 clip-path-contact">
+                    Send Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-[#08080a] py-20 border-t border-white/5 mt-20">
+    <div class="footer-grid max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+<h1 class="text-xl font-black italic tracking-tighter text-red-600">
+        XERO<span class="text-white">.PK</span>            
+        <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-wider">
+                Islamabad’s underground sneaker label inspired by early 2000s street culture. Engineered for the streets.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Shop</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="shop.html" class="hover:text-red-500 transition">All Sneakers</a></li>
+                <li><a href="New drops.html" class="hover:text-red-500 transition">New Arrivals</a></li>
+                <li><a href="shop.html" class="hover:text-red-500 transition">Best Sellers</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Support</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="#" class="hover:text-red-500 transition">Shipping</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Returns</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Size Guide</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Contact</h5>
+            <ul class="space-y-4 text-xs text-gray-400">
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                    <span>Khayaban-e-Suhrwardy, Opposite Convention Centre, Islamabad</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-red-600"></i>
+                    <a href="mailto:info@sktr-isb.com" class="hover:text-white transition">info@XEROPK.com</a>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-red-600"></i>
+                    <a href="tel:+923185379988" class="hover:text-white transition">+92 318 5379988</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-20 pt-10 border-t border-white/5 text-center">
+        <p class="text-[12px] text-gray-600 uppercase tracking-[0.3em]">
+            © 2026 XERO.PK . Engineered for the Underground.
+        </p>
+    </div>
+</footer>
+
+<script>
+    let lastScroll = 0;
+    const header = document.getElementById("main-header");
+
+    window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll <= 0) {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(18, 18, 18, 0.8)";
+            return;
+        }
+        if (currentScroll > lastScroll) {
+            header.style.transform = "translateY(-100%)";
+        } else {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(10, 10, 10, 0.95)";
+        }
+        lastScroll = currentScroll;
+    });
+</script>
+
+</body>
+</html>

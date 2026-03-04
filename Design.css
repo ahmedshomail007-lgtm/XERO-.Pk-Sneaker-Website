@@ -1,0 +1,249 @@
+/* ================= GLOBAL STYLES ================= */
+:root {
+  --primary-red: #ff4d5a;
+  --dark-red: #8b0023;
+  --bg-black: #0d0d0f;
+  --card-bg: #161618;
+  --text-gray: #aaa;
+}
+
+body {
+  background: var(--bg-black);
+  font-family: 'Inter', -apple-system, sans-serif; /* Modern font fallback */
+  margin: 0;
+  color: #f0f0f0;
+  overflow-x: hidden;
+}
+
+/* ================= HEADER (Glassmorphism) ================= */
+header {
+  background: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(12px); /* Blurred glass effect */
+  padding: 18px 5%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: var(--primary-red);
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--primary-red);
+}
+
+/* ================= HERO SLIDER ================= */
+.hero-wrapper {
+  overflow: hidden;
+  width: 100%;
+  margin-top: 10px; /* Offset for fixed header */
+}
+
+.hero-slider {
+  display: flex;
+  width: 310%; 
+  height: 110vh; /* Responsive height */
+  animation: slideHero 15s infinite cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.slide {
+  width: 100vw;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  /* The Industry Standard: Covers the area, but we'll use 'Breathing Room' logic */
+  object-fit: contain; 
+  /* Focus the crop on the center so the shoe isn't decapitated */
+  object-position:initial; 
+  filter: brightness(0.9) contrast(1.1);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* THE SECRET SAUCE: The Hover State */
+.slide:hover img {
+  /* Subtle zoom gives a "premium lens" feel */
+  transform: scale(1.08); 
+}
+
+.slide:hover img {
+  transform: scale(1.03);
+}
+
+.overlay-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 80%;
+}
+
+.overlay-content h2 {
+  font-size: clamp(2rem, 8vw, 5rem); /* Responsive font size */
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  letter-spacing: -2px;
+}
+
+@keyframes slideHero {
+  0%, 25% { transform: translateX(0); }
+  33%, 58% { transform: translateX(-100vw); }
+  66%, 91% { transform: translateX(-200vw); }
+  100% { transform: translateX(0); }
+}
+
+/* ================= BUTTONS ================= */
+.rock-btn {
+  background: var(--primary-red);
+  padding: 14px 32px;
+  color: white;
+  border: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-weight: 800;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%); /* Angled edges */
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rock-btn:hover {
+  background: rgb(255, 56, 56);
+  color: rgb(255, 255, 255);
+  transform: scale(1.05);
+}
+
+/* ================= PRODUCT CARDS ================= */
+/* ================= PRODUCT CARDS (Refined & Smaller) ================= */
+.product-grid {
+  display: grid;
+  /* Reduced minmax from 280px to 220px to allow more, smaller cards per row */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 300px)); 
+  gap: 25px;
+  padding: 40px 5%;
+  /* Centering the grid so cards don't look lonely on huge monitors */
+  justify-content: center; 
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid #222;
+  border-radius: 12px; /* Slightly rounder for a modern look */
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.img-container {
+  overflow: hidden;
+  height: 200px; /* Reduced height from 250px to 200px */
+  background: #111; /* Fallback color */
+}
+
+.product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* Consolidated Hover Effects */
+.product-card:hover {
+  border-color: var(--primary-red);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.product-card:hover img {
+  transform: scale(1.1);
+}
+
+.card-info {
+  padding: 16px; /* Slightly tighter padding */
+}
+
+.card-info h4 {
+  font-size: 1rem; /* Smaller title */
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.product-card .desc {
+  font-size: 12px; /* Smaller description */
+  line-height: 1.4;
+  color: var(--text-gray);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.price-row span {
+  font-weight: 900;
+  font-size: 1rem; /* Adjusted price size */
+  color: #fff;
+}
+
+/* Smaller button for smaller cards */
+.small-btn {
+  padding: 8px 16px !important;
+  font-size: 10px !important;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #000;
+  padding: 80px 5% 40px;
+  border-top: 1px solid #1a1a1a;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  nav { display: none; } /* Consider adding a burger menu here */
+  .hero-slider { height: 60vh; }
+  .overlay-content h2 { font-size: 2.5rem; }
+}

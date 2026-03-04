@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Drops | XERO.PK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Design.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Specific Styles for Drops Page */
+        :root {
+            --primary-red: #dc2626;
+        }
+        .drop-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary-red);
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 4px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+        }
+        .coming-soon {
+            background: #444 !important;
+            opacity: 0.8;
+        }
+        .release-date {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary-red);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+        /* Toast notification style */
+        #cart-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            padding: 12px 24px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body class="bg-[#0d0d0f] text-gray-200">
+
+<div id="cart-toast">Added to Cart</div>
+
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-[8%] py-6 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-white/5">
+    <a href="Homepage.html" class="hover:opacity-80 transition-opacity">
+        <h1 class="text-xl font-black italic tracking-tighter text-red-600">
+            XERO <span class="text-white">.PK</span>
+        </h1>
+    </a>
+
+    <nav class="hidden md:flex gap-20">
+        <a href="Homepage.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Home</a>
+        <a href="shop.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Shop</a>
+        <a href="New drops.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">New Drops</a>
+        <a href="Contact.html" class="nav-link text-[12px] uppercase font-bold tracking-widest hover:text-red-500 transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+        <a href="cart.html" class="nav-link text-[11px] font-black uppercase tracking-widest text-white hover:text-red-500 transition">
+            Cart (<span id="header-qty">0</span>)
+        </a>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-8 pt-32 pb-20">
+    <div class="mb-16 border-l-4 border-red-600 pl-6">
+        <h2 class="text-5xl font-black uppercase tracking-tighter text-white italic">The Drop Radar</h2>
+        <p class="text-gray-500 uppercase tracking-[0.3em] text-xs mt-2 font-bold">Latest arrivals & upcoming heat</p>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/mw m3 gtr.jpg" alt="Travis">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Nike Most Wanted Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 46,670</span>
+                    <button class="rock-btn small-btn add-to-cart" 
+                            data-id="drop-01" data-name="Nike Most Wanted Dunks" data-price="46670" data-img="c:\Users\HP\Desktop\b3e2a02becfdea4cb20cd5271116ace4.jpg">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/dk dunks .jpg" alt="Vans">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Drift King DK Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 45,500</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-02" data-name="Drift King DK Dunks" data-price="45500" data-img="c:\Users\HP\Desktop\Nike custom (1).jfif">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/r34 .jpg" alt="Vans">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Brian o'conner R34 Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 44,530</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-03" data-name="Brian o'conner R34 Dunks" data-price="44530" data-img="c:\Users\HP\Desktop\Nike custom.jfif">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/suki dunks.jpg" alt="Vans">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Suki S2000 Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 43,330</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-04" data-name="Suki S2000 Dunks" data-price="43330" data-img="c:\Users\HP\Desktop\Nike custom (2).jfif">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/evo 9 green .jpg" alt="Vans">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Brian o'conner Evo IX Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 42,000</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-05" data-name="Brian o'conner Evo IX Dunks" data-price="42000" data-img="c:\Users\HP\Desktop\d88fb5b32def14e0ea7ff428494e48ef.jpg">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/han rx7 .jpg" alt="Vans">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Han RX-7 Veilside Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 43,500</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-06" data-name="Han RX-7 Veilside Dunks" data-price="43500" data-img="c:\Users\HP\Desktop\Nike custom (3).jfif">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge">Just Landed</div>
+            <div class="img-container">
+                <img src="images/evo 5.jpg" alt="Vans">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Released: Today</span>
+                <h4>Sean Red Evo IX Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 41,500</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-07" data-name="Sean Red Evo IX Dunks" data-price="41500" data-img="c:\Users\HP\Desktop\1163c8a2ad68c6ce9d7beb6d958472ac.jpg">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card opacity-70 hover:grayscale-0 transition-all duration-500">
+            <div class="drop-badge coming-soon">Coming Soon</div>
+            <div class="img-container">
+                <img src="images/ug 2 .jpg" alt="Adidas">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Dropping: March 05</span>
+                <h4>Underground 2 350Z Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 41,999</span>
+                    <button class="bg-zinc-800 text-white text-[10px] px-4 py-2 uppercase font-bold tracking-widest cursor-not-allowed">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="drop-badge bg-white !text-black">Restocked</div>
+            <div class="img-container">
+                <img src="images/restock.jpg" alt="DC">
+            </div>
+            <div class="card-info">
+                <span class="release-date">Back in Stock</span>
+                <h4>Redbull F1 Dunks</h4>
+                <div class="price-row">
+                    <span>PKR 40,500</span>
+                    <button class="rock-btn small-btn add-to-cart"
+                            data-id="drop-09" data-name="Redbull F1 Dunks" data-price="40500" data-img="c:\Users\HP\Desktop\Nike custom (5).jfif">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<footer class="bg-[#08080a] py-20 border-t border-white/5 mt-20">
+    <div class="footer-grid max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+            <h1 class="text-xl font-black italic tracking-tighter text-red-600">
+                XERO<span class="text-white">.PK</span> 
+            </h1>
+            <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-wider mt-4">
+                Islamabad’s underground sneaker label inspired by early 2000s street culture. Engineered for the streets.
+            </p>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Shop</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="shop.html" class="hover:text-red-500 transition">All Sneakers</a></li>
+                <li><a href="New drops.html" class="hover:text-red-500 transition">New Arrivals</a></li>
+                <li><a href="shop.html" class="hover:text-red-500 transition">Best Sellers</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Support</h5>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li><a href="#" class="hover:text-red-500 transition">Shipping</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Returns</a></li>
+                <li><a href="#" class="hover:text-red-500 transition">Size Guide</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="text-white font-bold uppercase text-[15px] tracking-[0.2em] mb-6">Contact</h5>
+            <ul class="space-y-4 text-xs text-gray-400">
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                    <span>Khayaban-e-Suhrwardy, Opposite Convention Centre, Islamabad</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-red-600"></i>
+                    <a href="mailto:info@XEROPK.com" class="hover:text-white transition">info@XEROPK.com</a>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-red-600"></i>
+                    <a href="tel:+923185379988" class="hover:text-white transition">+92 318 5379988</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-20 pt-10 border-t border-white/5 text-center">
+        <p class="text-[12px] text-gray-600 uppercase tracking-[0.3em]">
+            © 2026 XERO.PK . Engineered for the Underground.
+        </p>
+    </div>
+</footer>
+
+<script>
+    // --- CART FUNCTIONALITY ---
+    // Get cart from local storage or initialize empty
+    let cart = JSON.parse(localStorage.getItem('sktr_cart')) || [];
+
+    function updateCartUI() {
+        // Calculate total quantity
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        const countDisplay = document.getElementById('header-qty');
+        if(countDisplay) {
+            countDisplay.innerText = count;
+        }
+        // Save to local storage
+        localStorage.setItem('sktr_cart', JSON.stringify(cart));
+        // Trigger event for other tabs
+        window.dispatchEvent(new Event('storage'));
+    }
+
+    // Add event listeners to all buttons with class 'add-to-cart'
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const product = {
+                id: button.dataset.id,
+                name: button.dataset.name,
+                price: parseInt(button.dataset.price),
+                img: button.dataset.img,
+                quantity: 1
+            };
+
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push(product);
+            }
+
+            // Show Toast Notification
+            const toast = document.getElementById('cart-toast');
+            if(toast) {
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 2000);
+            }
+
+            updateCartUI();
+        });
+    });
+
+    // Initialize UI on load
+    updateCartUI();
+
+    // --- HEADER SCROLL LOGIC ---
+    let lastScroll = 0;
+    const header = document.getElementById("main-header");
+
+    window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll <= 0) {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(18, 18, 18, 0.8)";
+            return;
+        }
+
+        if (currentScroll > lastScroll) {
+            header.style.transform = "translateY(-100%)";
+        } else {
+            header.style.transform = "translateY(0)";
+            header.style.background = "rgba(10, 10, 10, 0.95)";
+        }
+        lastScroll = currentScroll;
+    });
+</script>
+
+</body>
+</html>
